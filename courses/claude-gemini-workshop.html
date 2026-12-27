@@ -570,13 +570,15 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
 .ft h2 { font-size: .98rem; margin: 0 0 12px; color: var(--ink); }
 .ft-logo { display: inline-block; }
 .ft-logo img { display: block; width: 130px; height: auto; margin: 0; }
+.ft-about { margin: 14px 0 10px; max-width: 260px; }
+.ft-social { margin-left: -8px; }
 .ft h2.ft-next { margin-top: 22px; }
 .ft-social { display: flex; gap: 12px; }
 .ft-social a { display: grid; place-items: center; width: 44px; height: 44px; }
 .ft-social svg { width: 28px; height: 28px; fill: var(--pink); transition: fill .2s; }
 .ft-social a:hover svg { fill: var(--pink-strong); }
 @media (min-width: 720px) { .ft { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .ft { grid-template-columns: 1.1fr 1fr 1.3fr .8fr 1fr; } }
+@media (min-width: 960px) { .ft { grid-template-columns: 1.4fr 1fr 1.3fr .8fr; } }
 </style>
 </head>
 
@@ -749,7 +751,14 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
 <footer>
   <div class="wrap">
     <div class="ft">
-      <div><a class="ft-logo" href="../index.html"><img src="../assets/aitom.svg" alt="Aitom" width="130" height="35"></a></div>
+      <div>
+        <a class="ft-logo" href="../index.html"><img src="../assets/aitom.svg" alt="Aitom" width="130" height="35"></a>
+        <p class="ft-about">Aitom is xxxx</p>
+        <div class="ft-social">
+          <a href="https://sg.linkedin.com/company/anewtech-systems" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.800-1.9 3 0 3.900 1.9 3.900 4.900V21h-4v-6.100c0-1.600-.4-2.600-1.800-2.600-1.600 0-1.700 1.300-1.700 2.700v6H9.5z"/></svg></a>
+          <a href="https://www.youtube.com/@aitom_ai" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100 31 31 0 0 0 .5-4.800 31 31 0 0 0-.5-4.800zM9.700 15.200V8.800l5.800 3.200z"/></svg></a>
+        </div>
+      </div>
       <div>
         <h2>What we do</h2>
         <ul><li><a href="../retail.html">Retail Assistant</a></li><li><a href="../trainer.html">Trainer</a></li><li><a href="#">Receptionist</a></li><li><a href="#">Event Concierge</a></li><li><a href="#">Interview Coach</a></li><li><a href="../courses.html">AI Courses</a></li></ul>
@@ -763,13 +772,6 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
       </div>
       <div>
         <h2><a href="../contact.html">Contact us</a></h2>
-      </div>
-      <div>
-        <h2>Connect with us</h2>
-        <div class="ft-social">
-          <a href="https://sg.linkedin.com/company/anewtech-systems" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.800-1.9 3 0 3.900 1.9 3.900 4.900V21h-4v-6.100c0-1.600-.4-2.600-1.800-2.600-1.600 0-1.700 1.300-1.700 2.700v6H9.5z"/></svg></a>
-          <a href="https://www.youtube.com/@aitom_ai" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100 31 31 0 0 0 .5-4.800 31 31 0 0 0-.5-4.800zM9.700 15.200V8.800l5.800 3.200z"/></svg></a>
-        </div>
       </div>
     </div>
     <p class="copy">© <span id="yr">2026</span> Anewtech Systems. All rights reserved. · <a href="#">Terms of service</a></p>

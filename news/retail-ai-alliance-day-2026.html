@@ -484,6 +484,9 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
 .explore:hover > button.on, .explore:focus-within > button.on { color: var(--pink); }
 .explore:hover > button::after, .explore:focus-within > button::after { transform: none; }
 .explore:hover > button.on::after, .explore:focus-within > button.on::after { transform: rotate(180deg); }
+.back { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 6px 18px 6px 6px; background: #fff; border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 4px 14px rgba(44,18,54,.08); color: var(--ink); font-size: .88rem; font-weight: 600; text-decoration: none; transition: border-color .2s; }
+.back span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--pink); color: #fff; transition: transform .2s; }
+.back:hover { border-color: var(--pink); } .back:hover span { transform: translateX(-3px); }
 </style>
 </head>
 
@@ -568,7 +571,7 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
 
 <section>
   <article class="wrap article">
-    <p><a class="text-link" href="../news.html">← All news and events</a></p>
+    <p><a class="back" href="../news.html"><span aria-hidden="true">←</span>All news and events</a></p>
     <p class="event-tag">Event</p>
     <h1>Inside Retail AI Alliance Day 2026</h1>
     <p class="article-date"><time class="post-date" datetime="2026-05-04">4 May 2026</time></p>

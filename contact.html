@@ -510,13 +510,15 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
 .explore:hover > button.on::after, .explore:focus-within > button.on::after { transform: rotate(180deg); }
 .ft { display: grid; gap: 28px; }
 .ft h2 { font-size: .98rem; margin: 0 0 12px; color: var(--ink); }
+.ft-logo { display: inline-block; }
+.ft-logo img { display: block; width: 130px; height: auto; margin: 0; }
 .ft h2.ft-next { margin-top: 22px; }
 .ft-social { display: flex; gap: 12px; }
 .ft-social a { display: grid; place-items: center; width: 44px; height: 44px; }
 .ft-social svg { width: 28px; height: 28px; fill: var(--pink); transition: fill .2s; }
 .ft-social a:hover svg { fill: var(--pink-strong); }
 @media (min-width: 720px) { .ft { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .ft { grid-template-columns: 1fr 1.3fr 1.2fr .9fr; } }
+@media (min-width: 960px) { .ft { grid-template-columns: 1.1fr 1fr 1.3fr .8fr 1fr; } }
 </style>
 <script type="application/ld+json">
 {
@@ -713,6 +715,7 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
 <footer>
   <div class="wrap">
     <div class="ft">
+      <div><a class="ft-logo" href="index.html"><img src="assets/aitom.svg" alt="Aitom" width="130" height="35"></a></div>
       <div>
         <h2>What we do</h2>
         <ul><li><a href="retail.html">Retail Assistant</a></li><li><a href="trainer.html">Trainer</a></li><li><a href="#">Receptionist</a></li><li><a href="#">Event Concierge</a></li><li><a href="#">Interview Coach</a></li><li><a href="courses.html">AI Courses</a></li></ul>

@@ -757,6 +757,8 @@ main p, main li { overflow-wrap: anywhere; }
 @media (min-width: 900px) {
   .jr li:not(:last-child) .jr-head::after { content: ""; flex: 1; height: 1px; background: #f0c4d6; margin-right: 6px; }
 }
+/* square journey pictures */
+.jr-card { flex: none; min-height: 0; aspect-ratio: 1 / 1; }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>

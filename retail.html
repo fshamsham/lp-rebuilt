@@ -775,6 +775,11 @@ main p, main li { overflow-wrap: anywhere; }
 .jr li:hover .jr-result { border-color: var(--pink); }
 .jr li:hover .jr-card { transform: translateY(-10px); box-shadow: 0 22px 40px rgba(44,18,54,.22); }
 @media (prefers-reduced-motion: reduce) { .jr-card { transition: none; } .jr li:hover .jr-card { transform: none; } }
+/* flow arrows between the numbered titles */
+.jr-result { position: relative; }
+.jr li:not(:last-child) .jr-result::after { content: "→"; position: absolute; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 2px solid var(--pink); color: var(--pink); font-weight: 700; line-height: 1; }
+@media (min-width: 900px) { .jr { gap: 24px; } .jr li:not(:last-child) .jr-result::after { top: 50%; right: -31px; transform: translateY(-50%); } }
+@media (max-width: 899px) { .jr { gap: 44px; } .jr li:not(:last-child) .jr-result::after { content: "↓"; left: 50%; bottom: -41px; transform: translateX(-50%); } }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>

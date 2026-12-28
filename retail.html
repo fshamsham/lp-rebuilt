@@ -661,6 +661,8 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
 }
 /* same width and left edge as the other sections */
 .video-sec .wrap { max-width: 1180px; }
+#setup .steps { counter-reset: step; margin: 0; }
+@media (min-width: 900px) { #setup .steps { grid-template-columns: repeat(4, 1fr); } }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>
@@ -846,7 +848,23 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
   </div>
 </section>
 
-<section class="alt" id="story">
+<section class="alt" id="setup">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Getting started</p>
+      <h2>From first conversation to live in your store.</h2>
+      <p class="lede">A clear path, with your team involved at each stage.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div><h3>Book your demo</h3><p>Tell us your product category and the questions shoppers ask most.</p></div></div>
+      <div class="step"><div><h3>See Aitom answer</h3><p>We show Aitom handling your shoppers' questions, in the languages you need.</p></div></div>
+      <div class="step"><div><h3>Set up for your store</h3><p>We tailor Aitom to your range and agree the in-store screen setup.</p></div></div>
+      <div class="step"><div><h3>Go live and refine</h3><p>Aitom starts helping shoppers, and we work with you to improve it over time.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="story">
   <div class="wrap">
     <div class="split">
       <img src="assets/NSJ_img.webp" alt="Shoppers using the AI kiosk at Ngee Soon Jewellery" width="960" height="969" loading="lazy">
@@ -855,7 +873,7 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
   </div>
 </section>
 
-<section id="faq">
+<section class="alt" id="faq">
   <div class="wrap">
     <div class="section-head"><h2>Frequently asked questions</h2></div>
     <div class="faq">

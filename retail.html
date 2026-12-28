@@ -705,6 +705,11 @@ main p, main li { overflow-wrap: anywhere; }
   .rhero::after { content: none; }
   .rhero .cta-row::before { content: ""; flex: 0 0 100%; width: 100%; max-width: 520px; margin: 0 auto 8px; aspect-ratio: 1 / 1; background: url(assets/banner_retail_mob.webp) center / cover; border-radius: 18px; }
 }
+/* grant note */
+#grant { padding: 40px 0; }
+.grant-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding: 30px 32px; border: 2px solid var(--pink); border-radius: 22px; background: var(--blush); }
+.grant-band h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin-bottom: 4px; }
+@media (max-width: 480px) { .grant-band { padding: 24px 20px; } .grant-band .btn { width: 100%; } }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>
@@ -906,7 +911,19 @@ main p, main li { overflow-wrap: anywhere; }
   </div>
 </section>
 
-<section id="story">
+<section id="grant">
+  <div class="wrap">
+    <div class="grant-band">
+      <div>
+        <h2>Solution is eligible for grant application</h2>
+        <p>Ask us about it during your demo.</p>
+      </div>
+      <a class="btn btn-primary" href="#book-demo">Book a demo session</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="story">
   <div class="wrap">
     <div class="split">
       <img src="assets/NSJ_img.webp" alt="Shoppers using the AI kiosk at Ngee Soon Jewellery" width="960" height="969" loading="lazy">
@@ -915,7 +932,7 @@ main p, main li { overflow-wrap: anywhere; }
   </div>
 </section>
 
-<section class="alt" id="faq">
+<section id="faq">
   <div class="wrap">
     <div class="section-head"><h2>Frequently asked questions</h2></div>
     <div class="faq">

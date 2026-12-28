@@ -629,6 +629,8 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
 .tile h3 { font-size: 1.02rem; margin-bottom: 6px; color: var(--purple); }
 .tile p { font-size: .92rem; }
 @media (min-width: 900px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+/* always separate the last section from the footer */
+body footer { border-top: 3px solid var(--pink, #e31c79); }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>

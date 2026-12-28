@@ -635,11 +635,8 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
 .cap { transition: transform .25s ease, box-shadow .25s ease; }
 @media (hover: hover) { .cap:hover { transform: translateY(-10px); box-shadow: 0 22px 44px rgba(44,18,54,.18); } }
 @media (prefers-reduced-motion: reduce) { .cap { transition: none; } .cap:hover { transform: none; } }
-/* book a demo: same fields as the contact form, centred */
+/* book a demo: text on the left, contact form fields on the right */
 .bookdemo { scroll-margin-top: 72px; }
-.bookdemo .section-head { margin-left: auto; margin-right: auto; text-align: center; margin-bottom: 32px; }
-.bookdemo .section-head .lede { margin-inline: auto; }
-.bookdemo .contact-form { max-width: 720px; margin: 0 auto; }
 /* Custom enquiry dropdown (the plain select stays if JavaScript is off) */
 .field { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; color: var(--ink); position: relative; }
 .pick-native { position: absolute; opacity: 0; pointer-events: none; height: 1px; min-height: 0; width: 1px; padding: 0; }
@@ -858,12 +855,25 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
 </section>
 
 <section class="bookdemo" id="book-demo">
-  <div class="wrap">
-    <div class="section-head center">
+  <div class="wrap demo-grid">
+    <div>
       <p class="eyebrow">Book a demo</p>
       <h2>See Aitom answer your customers' questions.</h2>
-      <p class="lede">Tell us what you sell. We'll build your demo around it.</p>
+      <p class="lede" style="margin-top:14px">Tell us what you sell and what shoppers ask. We'll build your demo around it.</p>
+      <ul class="checks">
+        <li>Personalised to your product category</li>
+        <li>Uses your shoppers' most common questions</li>
+        <li>Shown in the languages your customers use</li>
+        <li>No obligation to continue</li>
+      </ul>
+      <div class="fit">
+        <div><strong>A good fit if you…</strong>
+          <ul><li>sell products that need explaining before shoppers buy</li><li>have shoppers who leave with questions unanswered</li><li>want your team free for the conversations that need a person</li></ul></div>
+        <div><strong>Probably not yet if you…</strong>
+          <ul><li>sell simple, low-consideration items shoppers pick up and go</li><li>have no in-store screen space and no plan to add one</li></ul></div>
+      </div>
     </div>
+
     <form id="contact-form-el" class="contact-form" action="#" method="post" novalidate>
       <p class="form-note"><span class="req">*</span> Required</p>
       <div class="field">

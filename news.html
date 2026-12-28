@@ -499,6 +499,25 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
 @media (min-width: 960px) { .ft { grid-template-columns: 1.4fr 1fr 1.3fr .8fr; } }
 /* always separate the last section from the footer */
 body footer { border-top: 3px solid var(--pink, #e31c79); }
+/* phone layout, same on every page */
+a { overflow-wrap: break-word; }
+main p, main li { overflow-wrap: anywhere; }
+@media (max-width: 719px) {
+  .mbar { display: none !important; } /* no button stuck to the bottom of the screen */
+  body { padding-bottom: 0; }
+  section { padding-top: 52px; padding-bottom: 52px; }
+  /* titles and intro text line up on the left */
+  .section-head, .section-head.center, .wrap.center, .hero-inner, .about-story, .awards .wrap > p, .awards h2, .redeem .rbanner { text-align: left !important; }
+  .section-head.center .lede, .wrap.center .lede, .hero-inner p { margin-left: 0 !important; margin-right: 0 !important; }
+  .hero-inner .cta-row, .wrap.center .cta-row, .redeem .tools { justify-content: flex-start; }
+  .section-head h2 + p, .section-head h2 + .lede { margin-top: 12px; }
+  /* swipe sideways instead of one very long column */
+  main .agents, main .plat, main .courses, main .news:has(> :nth-child(3):last-child) { display: flex; align-items: stretch; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 16px; }
+  main .agents > *, main .plat > *, main .courses > *, main .news:has(> :nth-child(3):last-child) > * { flex: 0 0 82%; min-width: 0; scroll-snap-align: start; }
+  /* shorter footer */
+  footer .ft { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
+  footer .ft > :first-child { grid-column: 1 / -1; }
+}
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>

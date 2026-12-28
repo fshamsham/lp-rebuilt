@@ -663,6 +663,37 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
 .video-sec .wrap { max-width: 1180px; }
 #setup .steps { counter-reset: step; margin: 0; }
 @media (min-width: 900px) { #setup .steps { grid-template-columns: repeat(4, 1fr); } }
+/* phones */
+@media (max-width: 719px) {
+  section { padding-top: 52px; padding-bottom: 52px; }
+  .flow-step + .flow-step::before { text-align: center; }
+  .flow { gap: 40px; }
+  .flow-step { padding: 22px; }
+  .flow-ico { width: 52px; height: 52px; margin-bottom: 10px; }
+  /* swipe through the six cards instead of one long column */
+  #what .caps { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 16px; }
+  #what .cap { flex: 0 0 82%; scroll-snap-align: start; }
+  .bookdemo .contact-form { padding: 24px 18px; }
+}
+/* phone layout, same on every page */
+a { overflow-wrap: break-word; }
+main p, main li { overflow-wrap: anywhere; }
+@media (max-width: 719px) {
+  .mbar { display: none !important; } /* no button stuck to the bottom of the screen */
+  body { padding-bottom: 0; }
+  section { padding-top: 52px; padding-bottom: 52px; }
+  /* titles and intro text line up on the left */
+  .section-head, .section-head.center, .wrap.center, .hero-inner, .about-story, .awards .wrap > p, .awards h2, .redeem .rbanner { text-align: left !important; }
+  .section-head.center .lede, .wrap.center .lede, .hero-inner p { margin-left: 0 !important; margin-right: 0 !important; }
+  .hero-inner .cta-row, .wrap.center .cta-row, .redeem .tools { justify-content: flex-start; }
+  .section-head h2 + p, .section-head h2 + .lede { margin-top: 12px; }
+  /* swipe sideways instead of one very long column */
+  main .agents, main .plat, main .courses, main .news:has(> :nth-child(3):last-child) { display: flex; align-items: stretch; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 16px; }
+  main .agents > *, main .plat > *, main .courses > *, main .news:has(> :nth-child(3):last-child) > * { flex: 0 0 82%; min-width: 0; scroll-snap-align: start; }
+  /* shorter footer */
+  footer .ft { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
+  footer .ft > :first-child { grid-column: 1 / -1; }
+}
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>
@@ -960,7 +991,7 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
   </div>
 </footer>
 
-<div class="mbar"><a class="btn btn-primary" href="contact.html#contact-form">Book a demo session</a></div>
+<div class="mbar"><a class="btn btn-primary" href="#book-demo">Book a demo session</a></div>
 
 <dialog id="video-dlg" aria-label="Aitom demo video">
   <div class="dlg-bar"><span>Aitom demo</span><button type="button" id="dlg-close">Close</button></div>
@@ -1030,7 +1061,7 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
   }
 
   // Hide the sticky mobile CTA while the demo form is on screen
-  var mbar = document.querySelector('.mbar'), demo = document.getElementById('demo');
+  var mbar = document.querySelector('.mbar'), demo = document.getElementById('book-demo');
   if (mbar && demo && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { mbar.style.display = en[0].isIntersecting ? 'none' : ''; }, { threshold: 0.15 }).observe(demo);
   }

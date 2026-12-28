@@ -741,6 +741,14 @@ main p, main li { overflow-wrap: anywhere; }
 .jr-gain { color: #fff; }
 .jr-quote { background: #fff; }
 .jr-who { color: #ff8cc0; }
+/* what the store uses, shown at the top of each photo */
+.jr-body { position: static; background: none; padding: 0; }
+.jr-card { display: flex; flex-direction: column; justify-content: flex-end; }
+.jr-body::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: linear-gradient(transparent, rgba(31,12,43,.95) 45%); }
+.jr-body > * { position: relative; margin-left: 22px; margin-right: 22px; align-self: flex-start; }
+.jr-body { display: flex; flex-direction: column; padding-bottom: 22px; }
+.jr-body > .jr-who { position: absolute; top: 16px; left: 0; background: #fff; color: var(--purple); border-radius: 99px; padding: 7px 16px; box-shadow: 0 6px 18px rgba(31,12,43,.3); }
+.jr-body p:last-child { margin-bottom: 0; }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>

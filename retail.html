@@ -705,18 +705,20 @@ main p, main li { overflow-wrap: anywhere; }
   .rhero::after { content: none; }
   .rhero .cta-row::before { content: ""; flex: 0 0 100%; width: 100%; max-width: 520px; margin: 0 auto 8px; aspect-ratio: 1 / 1; background: url(assets/banner_retail_mob.webp) center / cover; border-radius: 18px; }
 }
-/* grant section */
-.grant-band { padding: 34px 32px; border: 2px solid var(--pink); border-radius: 22px; background: var(--blush); }
-.grant-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; }
-.grant-top > div { max-width: 660px; }
-.grant-band h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin-bottom: 8px; }
-.grant-steps { list-style: none; counter-reset: grant; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
-.grant-steps li { counter-increment: grant; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-.grant-steps li::before { content: counter(grant); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--pink); color: #fff; font-weight: 600; margin-bottom: 12px; }
-.grant-steps h3 { font-size: 1.02rem; margin-bottom: 4px; }
-.grant-steps p { font-size: .92rem; }
-@media (min-width: 820px) { .grant-steps { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 480px) { .grant-band { padding: 24px 18px; } .grant-top .btn { width: 100%; } }
+/* grant banner, same style as the course subscription banner */
+#grant { padding: 0; }
+#grant .rbanner { padding: 68px 32px; text-align: center; color: var(--on-deep); background: radial-gradient(ellipse 45% 85% at 88% 25%, rgba(132,50,155,.75), transparent 75%), radial-gradient(ellipse 40% 60% at 60% 112%, rgba(227,28,121,.7), transparent 75%), #1f0c2b; }
+#grant .rbanner h2 { color: #fff; margin: 0 0 8px; }
+#grant .rbanner h2 em { font-style: normal; color: #ff8cc0; }
+#grant .rbanner p { max-width: 720px; margin: 0 auto 18px; }
+#grant .rbanner p small { display: block; margin-top: 2px; font-size: .8rem; color: var(--on-deep-soft); }
+#grant .tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+#grant .tools li { display: flex; align-items: center; justify-content: center; gap: 10px; width: 180px; height: 52px; background: #fff; border-radius: 99px; font-weight: 600; font-size: 1.1rem; color: var(--ink); }
+@media (max-width: 719px) { #grant .rbanner { padding: 48px 18px; } #grant .tools { flex-direction: column; align-items: center; gap: 10px; } #grant .tools li { width: 100%; max-width: 280px; height: 48px; } }
+#grant .tools li { width: 250px; }
+#grant .tools b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--pink); color: #fff; font-size: .95rem; }
+#grant .btn { margin-top: 28px; }
+@media (max-width: 719px) { #grant .rbanner { text-align: left; } #grant .tools { align-items: flex-start; } #grant .tools li { max-width: none; } #grant .btn { width: 100%; } }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>
@@ -919,22 +921,15 @@ main p, main li { overflow-wrap: anywhere; }
 </section>
 
 <section id="grant">
-  <div class="wrap">
-    <div class="grant-band">
-      <div class="grant-top">
-        <div>
-          <p class="eyebrow">Funding support</p>
-          <h2>Solution is eligible for grant application</h2>
-          <p>A grant can help offset part of the cost of bringing Aitom into your store. Approval and the amount depend on the grant’s conditions and your business.</p>
-        </div>
-        <a class="btn btn-primary" href="#book-demo">Check your eligibility</a>
-      </div>
-      <ol class="grant-steps">
-        <li><h3>Check eligibility</h3><p>Tell us about your business and your store, and ask which conditions apply.</p></li>
-        <li><h3>Prepare your application</h3><p>Get the quotation and product details you need to apply.</p></li>
-        <li><h3>Apply before you buy</h3><p>Submit and wait for approval before you sign or pay, as grants often exclude earlier purchases.</p></li>
-      </ol>
-    </div>
+  <div class="rbanner">
+    <h2>Solution is eligible for <em>grant</em> application</h2>
+    <p>Offset part of the cost of bringing Aitom into your store.<small>Subject to the grant’s conditions and approval.</small></p>
+    <ul class="tools">
+      <li><b>1</b>Check eligibility</li>
+      <li><b>2</b>Prepare application</li>
+      <li><b>3</b>Apply before you buy</li>
+    </ul>
+    <a class="btn btn-primary" href="#book-demo">Check your eligibility</a>
   </div>
 </section>
 

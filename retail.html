@@ -647,9 +647,9 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
 .contact-form .req { color: var(--pink); font-weight: 600; }
 .contact-form .form-note { font-size: .82rem; color: var(--muted); margin-top: -8px; }
 /* attention > interaction > sale */
-#platform .section-head { margin: 0 auto 40px; text-align: center; }
+#platform .section-head { margin-bottom: 40px; }
 .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 44px; }
-.flow-step { position: relative; text-align: center; padding: 30px 24px; background: var(--blush); border: 1px solid var(--line); border-radius: 22px; }
+.flow-step { position: relative; text-align: left; padding: 30px 24px; background: var(--blush); border: 1px solid var(--line); border-radius: 22px; }
 .flow-step:nth-child(2) { background: #fff; border: 2px solid var(--pink); box-shadow: var(--shadow); }
 .flow-ico { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--blush-2); color: var(--pink); margin-bottom: 16px; }
 .flow-ico svg { width: 30px; height: 30px; }
@@ -659,6 +659,8 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
   .flow { grid-template-columns: repeat(3, 1fr); gap: 56px; }
   .flow-step + .flow-step::before { content: "\2192"; left: -46px; right: auto; width: 36px; top: 50%; margin-top: -18px; }
 }
+/* same width and left edge as the other sections */
+.video-sec .wrap { max-width: 1180px; }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>
@@ -759,7 +761,7 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
 
 <section id="platform">
   <div class="wrap">
-    <div class="section-head center">
+    <div class="section-head">
       <p class="eyebrow">Interactive digital marketing platform</p>
       <h2>From a glance to a sale.</h2>
     </div>
@@ -817,10 +819,10 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
 
 <section class="video-sec">
   <div class="wrap">
-    <div class="section-head center" style="text-align:center">
+    <div class="section-head">
       <p class="eyebrow">See it in action</p>
       <h2>Watch Aitom work in a real retail setting.</h2>
-      <p class="lede" style="margin-inline:auto">How Aitom's retail AI agents improve the customer experience while easing the pressure on retail staff. About 2 minutes.</p>
+      <p class="lede">How Aitom's retail AI agents improve the customer experience while easing the pressure on retail staff. About 2 minutes.</p>
     </div>
     <button class="lite" type="button" data-lite="a15_8MM5CaQ" aria-label="Play the Aitom retail demo video">
       <img src="https://i.ytimg.com/vi/a15_8MM5CaQ/maxresdefault.jpg" alt="" loading="lazy">

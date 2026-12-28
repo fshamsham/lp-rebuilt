@@ -623,6 +623,7 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
 @media (max-width: 899px) { .rhero { flex-direction: column; align-items: stretch; padding: 32px 0 0; background: #241016; } .rhero::before { content: none; } .rhero::after { content: ""; display: block; width: 100%; max-width: 520px; margin: 24px auto 0; aspect-ratio: 1; background: url(assets/banner_retail_mob.webp) center / cover; } }
 @media (min-width: 900px) { .rhero { background-position: 240px center; background-repeat: no-repeat; } .rhero::before { background: linear-gradient(90deg, #241016 22%, rgba(36,16,22,.6) 42%, rgba(36,16,22,0) 62%); } }
 @media (min-width: 860px) { .split { grid-template-columns: 1fr 1fr; gap: 56px; } .split.flip > img { order: 2; } }
+
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>
@@ -721,19 +722,51 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
   </div>
 </section>
 
-<section id="what">
+<section class="alt" id="what">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">What it does</p><h2>Help for every shopper.</h2></div>
-    <div class="uses">
-      <article><img src="assets/retail_3D_carousel_img01.webp" alt="A shopper asks for a dress and the assistant recommends one" width="1000" height="700" loading="lazy"><div><h3>Recommends products</h3><p>Suggests items that suit what the shopper is looking for.</p></div></article>
-      <article><img src="assets/retail_3D_carousel_img03.webp" alt="The assistant describes a limited-time fragrance offer" width="1000" height="700" loading="lazy"><div><h3>Highlights promotions</h3><p>Tells shoppers about current offers as they browse.</p></div></article>
-      <article><img src="assets/retail_3D_carousel_img04.webp" alt="The assistant confirms headphones are in stock" width="1000" height="700" loading="lazy"><div><h3>Checks price and stock</h3><p>Answers what is available, without waiting for staff.</p></div></article>
-      <article><img src="assets/retail_3D_carousel_img05.webp" alt="A shopper buys socks on a touchscreen" width="1000" height="700" loading="lazy"><div><h3>Supports self-checkout</h3><p>Lets shoppers choose a payment method and buy.</p></div></article>
+    <div class="section-head">
+      <p class="eyebrow">What it does</p>
+      <h2>An always-ready advisor, right beside your products.</h2>
+      <p class="lede">Aitom turns an in-store screen into an interactive AI product advisor. Focused on your product categories, it gives shoppers expert knowledge, real-time comparisons and tailored recommendations right when they need them.</p>
+    </div>
+    <div class="caps">
+      <article class="cap"><img src="assets/retail_3D_carousel_img01.webp" alt="" width="1000" height="700" loading="lazy"><div><h3>Personalised recommendations</h3><p>Suggestions tailored to preferences such as budget and gender.</p></div></article>
+      <article class="cap"><img src="assets/retail_3D_carousel_img02.webp" alt="" width="1000" height="700" loading="lazy"><div><h3>Consistent support, around the clock</h3><p>Every customer gets instant, helpful support, whatever the hour or the queue.</p></div></article>
+      <article class="cap"><img src="assets/retail_3D_carousel_img03.webp" alt="" width="1000" height="700" loading="lazy"><div><h3>Highlight promotions</h3><p>Showcase timely offers matched to what each customer is interested in.</p></div></article>
+      <article class="cap"><img src="assets/retail_3D_carousel_img04.webp" alt="" width="1000" height="700" loading="lazy"><div><h3>Pricing and stock check</h3><p>Check pricing, product details and in-store availability on the spot.</p></div></article>
+      <article class="cap"><img src="assets/retail_3D_carousel_img05.webp" alt="" width="1000" height="700" loading="lazy"><div><h3>Self-checkout</h3><p>Make buying easy, to lift satisfaction and repeat business.</p></div></article>
+      <article class="cap"><img src="assets/retail_3D_carousel_img06.webp" alt="" width="1000" height="700" loading="lazy"><div><h3>Data-driven insights</h3><p>Track sales and learn what shoppers ask, to optimise your store.</p></div></article>
+    </div>
+
+    <div class="ba">
+      <div class="before">
+        <h3>Without an advisor on the floor</h3>
+        <ul>
+          <li>Answers depend on who is free and what they know</li>
+          <li>Shoppers wait, or give up</li>
+          <li>Comparisons happen on the shopper's own phone</li>
+          <li>Questions are asked and forgotten</li>
+        </ul>
+      </div>
+      <div class="after">
+        <h3>With Aitom beside your products</h3>
+        <ul>
+          <li>Every shopper gets a clear, consistent answer</li>
+          <li>Help is available the moment they ask</li>
+          <li>Options are compared right where they're standing</li>
+          <li>Your team joins the conversation when it counts</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <p>See how it answers the questions your shoppers ask.</p>
+      <a class="btn btn-primary" href="contact.html#contact-form">Book a demo session</a>
     </div>
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <div class="split">
       <img src="assets/retail_img_02.webp" alt="The assistant greets shoppers in English, Malay and Chinese" width="800" height="475" loading="lazy">
@@ -746,15 +779,6 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
     <div class="split">
       <img src="assets/retail_img_03.webp" alt="The assistant on a tablet, a laptop and a kiosk" width="800" height="475" loading="lazy">
       <div><h2>Where your shoppers are.</h2><p>Run it on signage, kiosks, tablets and mobile devices.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="split flip">
-      <img src="assets/retail_3D_carousel_img06.webp" alt="Charts of conversations and popular topics" width="1000" height="700" loading="lazy">
-      <div><p class="eyebrow">Insights</p><h2>Know what shoppers ask for.</h2><p>See how many conversations happen and which topics customers ask about most, so you can plan stock and promotions.</p></div>
     </div>
   </div>
 </section>

@@ -732,6 +732,11 @@ main p, main li { overflow-wrap: anywhere; }
 #platform .flow-ico svg { width: 22px; height: 22px; }
 #platform .flow-who { margin: 0 0 4px; font-size: .92rem; }
 #platform .flow-step p:not(.flow-who) { font-size: .92rem; line-height: 1.55; }
+/* three steps and "what it does" joined in one section */
+#what #platform { padding: 0; }
+#what .flow-step { background: #fff; }
+#what .what-head { margin: 48px 0 28px; }
+#what .what-head h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>
@@ -830,8 +835,9 @@ main p, main li { overflow-wrap: anywhere; }
   </div>
 </section>
 
-<section id="platform">
+<section class="alt" id="what">
   <div class="wrap">
+    <div id="platform">
     <div class="section-head">
       <p class="eyebrow">Interactive digital marketing platform</p>
       <h2>From a glance to a sale.</h2>
@@ -841,14 +847,9 @@ main p, main li { overflow-wrap: anywhere; }
       <li class="flow-step"><span class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M9 11h.01M13 11h.01M17 11h.01"/></svg></span><h3>Create interaction</h3><p class="flow-who">Aitom Retail Agent</p><p>Shoppers ask questions and get product recommendations.</p></li>
       <li class="flow-step"><span class="flow-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></span><h3>Close the sale</h3><p class="flow-who">Your sales team</p><p>Your staff step in when the shopper is ready to buy.</p></li>
     </ol>
-  </div>
-</section>
-
-<section class="alt" id="what">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">What it does</p>
-      <h2>An always-ready assistant, right beside your products.</h2>
+    </div>
+    <div class="section-head what-head">
+      <h3>An always-ready assistant, right beside your products.</h3>
       <p class="lede">Aitom turns an in-store screen into an interactive AI product assistant. Focused on your product categories, it gives shoppers expert knowledge, real-time comparisons and tailored recommendations right when they need them. Think of it as an AI concierge for your store.</p>
     </div>
     <div class="caps">

@@ -749,13 +749,18 @@ main p, main li { overflow-wrap: anywhere; }
 .jr-body { display: flex; flex-direction: column; padding-bottom: 22px; }
 .jr-body > .jr-who { position: absolute; top: 16px; left: 0; background: #fff; color: var(--purple); border-radius: 99px; padding: 7px 16px; box-shadow: 0 6px 18px rgba(31,12,43,.3); }
 .jr-body p:last-child { margin-bottom: 0; }
-/* benefits stand apart: a band in the step colour under each card's text */
-.jr-body > .jr-gain { order: 9; align-self: stretch; margin: 18px 0 0; padding: 18px 22px; background: var(--c); color: #fff; font-size: 1.2rem; text-align: center; min-height: 92px; display: flex; align-items: center; justify-content: center; gap: .3em; }
-.jr-body > .jr-gain::before { content: "↑ "; }
-.jr-body { padding-bottom: 0; }
-.jr li:nth-child(3) .jr-gain { background: #5b2a6b; }
-.jr li:nth-child(1) .jr-gain { background: var(--purple); }
-.jr li:nth-child(2) .jr-gain { background: var(--pink); }
+/* benefits as separate result boxes under the photos */
+.jr-result { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 18px 20px; background: #fff; border: 2px solid var(--c); border-radius: 16px; min-height: 100px; }
+.jr-result::before { content: ""; position: absolute; top: -18px; left: 45px; height: 16px; border-left: 3px solid var(--c); }
+.jr-up { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--c); color: #fff; font-size: 1.6rem; font-weight: 700; }
+.jr-result p { margin: 0; font-size: 1.12rem; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.jr-result small { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+/* step headings: numbered circle and a thin line, no arrow bars */
+.jr li .jr-head { position: relative; display: flex; align-items: center; gap: 12px; background: none; color: var(--ink); border-radius: 0; clip-path: none !important; padding: 0; margin-bottom: 14px; }
+.jr-head span { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--pink); color: var(--pink); font-size: 1rem; background: #fff; }
+@media (min-width: 900px) {
+  .jr li:not(:last-child) .jr-head::after { content: ""; flex: 1; height: 1px; background: #f0c4d6; margin-right: 6px; }
+}
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>
@@ -863,25 +868,28 @@ main p, main li { overflow-wrap: anywhere; }
     </div>
     <ol class="jr">
       <li>
-        <h3 class="jr-head">1. Get attention</h3>
+        <h3 class="jr-head"><span>1</span>Get attention</h3>
         <div class="jr-card">
           <img src="assets/step_attention.webp" alt="" width="1000" height="700" loading="lazy">
-          <div class="jr-body"><p class="jr-gain">Get more shoppers to walk in</p><p class="jr-quote">“What’s that?”</p><p class="jr-who">Digital signage</p><p>Show promotions and new arrivals on screen to draw shoppers in.</p></div>
+          <div class="jr-body"><p class="jr-quote">“What’s that?”</p><p class="jr-who">Digital signage</p><p>Show promotions and new arrivals on screen to draw shoppers in.</p></div>
         </div>
+        <div class="jr-result"><span class="jr-up" aria-hidden="true">↑</span><p><small>Result</small>Get more shoppers to walk in</p></div>
       </li>
       <li>
-        <h3 class="jr-head">2. Create interaction</h3>
+        <h3 class="jr-head"><span>2</span>Create interaction</h3>
         <div class="jr-card">
           <img src="assets/step_interaction.webp" alt="" width="1000" height="700" loading="lazy">
-          <div class="jr-body"><p class="jr-gain">Keep them in your store longer</p><p class="jr-quote">“Which one suits me?”</p><p class="jr-who">Aitom Retail Agent</p><p>Shoppers ask questions and get product recommendations.</p></div>
+          <div class="jr-body"><p class="jr-quote">“Which one suits me?”</p><p class="jr-who">Aitom Retail Agent</p><p>Shoppers ask questions and get product recommendations.</p></div>
         </div>
+        <div class="jr-result"><span class="jr-up" aria-hidden="true">↑</span><p><small>Result</small>Keep them in your store longer</p></div>
       </li>
       <li>
-        <h3 class="jr-head">3. Close the sale</h3>
+        <h3 class="jr-head"><span>3</span>Close the sale</h3>
         <div class="jr-card">
           <img src="assets/step_sale.webp" alt="" width="1000" height="700" loading="lazy">
-          <div class="jr-body"><p class="jr-gain">Turn more visits into sales</p><p class="jr-quote">“I’ll take this one.”</p><p class="jr-who">Your sales team</p><p>Your staff step in when the shopper is ready to buy.</p></div>
+          <div class="jr-body"><p class="jr-quote">“I’ll take this one.”</p><p class="jr-who">Your sales team</p><p>Your staff step in when the shopper is ready to buy.</p></div>
         </div>
+        <div class="jr-result"><span class="jr-up" aria-hidden="true">↑</span><p><small>Result</small>Turn more visits into sales</p></div>
       </li>
     </ol>
   </div>

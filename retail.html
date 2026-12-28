@@ -761,6 +761,13 @@ main p, main li { overflow-wrap: anywhere; }
 .jr-card { flex: none; min-height: 0; aspect-ratio: 1 / 1; }
 /* name label: a corner tab instead of a round pill */
 .jr-body > .jr-who { top: 0; left: 0; margin: 0; background: var(--pink); color: #fff; border-radius: 0 0 14px 0; padding: 10px 20px; box-shadow: none; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+/* text sits lower: it only just overlaps the bottom of each square picture */
+.jr-card { aspect-ratio: auto; flex: 1; justify-content: flex-start; container-type: inline-size; }
+.jr-card img { position: static; width: 100%; height: auto; aspect-ratio: 1 / 1; }
+.jr-card::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100cqw - 90px); height: 91px; background: linear-gradient(transparent, #1f0c2b); }
+.jr-body { margin-top: -34px; }
+.jr-body::before { content: none; }
+.jr-body > * { z-index: 1; }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>

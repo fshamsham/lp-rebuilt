@@ -737,6 +737,28 @@ main p, main li { overflow-wrap: anywhere; }
 #what .flow-step { background: #fff; }
 #what .what-head { margin: 48px 0 28px; }
 #what .what-head h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+/* new look: steps as one connected strip */
+#what .flow { gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+#what #platform .flow-step { border: 0; border-radius: 0; box-shadow: none; padding: 22px; }
+#what #platform .flow-step:nth-child(2) { background: var(--pink); color: #fff; }
+#what .flow-step:nth-child(2) h3, #what .flow-step:nth-child(2) .flow-who { color: #fff; }
+#what .flow-step:nth-child(2) .flow-ico { background: #fff; }
+#what .flow-step + .flow-step { border-top: 1px solid var(--line); }
+#what .flow-step + .flow-step::before { content: none; }
+@media (min-width: 820px) { #what .flow-step + .flow-step { border-top: 0; border-left: 1px solid var(--line); } }
+/* features: pick from a list, see one large picture */
+#what .caps.tabbed { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; overflow: visible; margin: 0; padding: 0; }
+.cap-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.cap-list button { flex: none; font: 600 .95rem/1.3 var(--font); text-align: left; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 12px 18px; cursor: pointer; }
+.cap-list button[aria-pressed="true"] { background: var(--purple); border-color: var(--purple); color: #fff; }
+#what .caps.tabbed .cap { display: none; transform: none; box-shadow: var(--shadow); }
+#what .caps.tabbed .cap.on { display: flex; }
+#what .caps.tabbed .cap img { aspect-ratio: 10 / 7; }
+@media (min-width: 900px) {
+  #what .caps.tabbed { grid-template-columns: 340px minmax(0, 620px); gap: 32px; align-items: start; }
+  .cap-list { flex-direction: column; overflow: visible; }
+  .cap-list button { border-radius: 16px; padding: 18px 22px; }
+}
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>
@@ -1155,6 +1177,28 @@ document.querySelectorAll('[data-lite]').forEach(function (b) {
     status.textContent = 'Your email app should open with your request ready to send. If it doesn\'t, email sales@anewtech.com.sg.';
     status.classList.add('show');
   });
+})();
+</script>
+<script>
+/* turns the six cards into a pick-one list; without scripts they all stay visible */
+(function () {
+  var box = document.querySelector('#what .caps');
+  if (!box) return;
+  var cards = [].slice.call(box.querySelectorAll('.cap')), list = document.createElement('div');
+  list.className = 'cap-list';
+  function show(n) {
+    cards.forEach(function (c, i) { c.classList.toggle('on', i === n); list.children[i].setAttribute('aria-pressed', String(i === n)); });
+  }
+  cards.forEach(function (c, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = c.querySelector('h3').textContent;
+    b.addEventListener('click', function () { show(i); });
+    list.appendChild(b);
+    c.querySelector('img').loading = 'eager';
+  });
+  box.insertBefore(list, box.firstChild);
+  box.classList.add('tabbed');
+  show(0);
 })();
 </script>
 </body>

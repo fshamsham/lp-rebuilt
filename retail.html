@@ -631,6 +631,10 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
 @media (min-width: 900px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
 /* always separate the last section from the footer */
 body footer { border-top: 3px solid var(--pink, #e31c79); }
+/* cards float on hover */
+.cap { transition: transform .25s ease, box-shadow .25s ease; }
+@media (hover: hover) { .cap:hover { transform: translateY(-10px); box-shadow: 0 22px 44px rgba(44,18,54,.18); } }
+@media (prefers-reduced-motion: reduce) { .cap { transition: none; } .cap:hover { transform: none; } }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>

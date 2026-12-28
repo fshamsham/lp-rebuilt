@@ -725,17 +725,13 @@ main p, main li { overflow-wrap: anywhere; }
 #grant h2 em { font-style: normal; }
 .grant-steps li { color: var(--text); border-color: transparent; }
 /* three steps and "what it does" joined in one section */
-#what #platform { padding: 0; }
-#what .flow-step { background: #fff; }
-#what .what-head { margin: 48px 0 28px; }
-#what .what-head h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
 /* each step: picture on top, text below */
-#what .flow-step, #what .flow-step:nth-child(2) { display: block; text-align: left; padding: 0; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: none; }
-#what .flow-step img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-#what .flow-body { padding: 18px 20px 22px; }
-#what .flow-num { display: inline-block; background: var(--pink); color: #fff; font-size: .8rem; font-weight: 700; border-radius: 99px; padding: 2px 12px; margin-bottom: 10px; }
-#what .flow-step + .flow-step::before { content: none; }
-#what .flow { gap: 20px; }
+#platform .flow-step, #platform .flow-step:nth-child(2) { display: block; text-align: left; padding: 0; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: none; }
+#platform .flow-step img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+#platform .flow-body { padding: 18px 20px 22px; }
+#platform .flow-num { display: inline-block; background: var(--pink); color: #fff; font-size: .8rem; font-weight: 700; border-radius: 99px; padding: 2px 12px; margin-bottom: 10px; }
+#platform .flow-step + .flow-step::before { content: none; }
+#platform .flow { gap: 20px; }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>
@@ -834,9 +830,8 @@ main p, main li { overflow-wrap: anywhere; }
   </div>
 </section>
 
-<section class="alt" id="what">
+<section id="platform">
   <div class="wrap">
-    <div id="platform">
     <div class="section-head">
       <p class="eyebrow">Interactive digital marketing platform</p>
       <h2>From a glance to a sale.</h2>
@@ -846,9 +841,14 @@ main p, main li { overflow-wrap: anywhere; }
       <li class="flow-step"><img src="assets/step_interaction.webp" alt="" width="1000" height="700" loading="lazy"><div class="flow-body"><span class="flow-num">2</span><h3>Create interaction</h3><p class="flow-who">Aitom Retail Agent</p><p>Shoppers ask questions and get product recommendations.</p></div></li>
       <li class="flow-step"><img src="assets/step_sale.webp" alt="" width="1000" height="700" loading="lazy"><div class="flow-body"><span class="flow-num">3</span><h3>Close the sale</h3><p class="flow-who">Your sales team</p><p>Your staff step in when the shopper is ready to buy.</p></div></li>
     </ol>
-    </div>
-    <div class="section-head what-head">
-      <h3>An always-ready assistant, right beside your products.</h3>
+  </div>
+</section>
+
+<section class="alt" id="what">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What it does</p>
+      <h2>An always-ready assistant, right beside your products.</h2>
       <p class="lede">Aitom turns an in-store screen into an interactive AI product assistant. Focused on your product categories, it gives shoppers expert knowledge, real-time comparisons and tailored recommendations right when they need them. Think of it as an AI concierge for your store.</p>
     </div>
     <div class="caps">

@@ -637,21 +637,6 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
 @media (prefers-reduced-motion: reduce) { .cap { transition: none; } .cap:hover { transform: none; } }
 /* book a demo: text on the left, contact form fields on the right */
 .bookdemo { scroll-margin-top: 72px; }
-/* Custom enquiry dropdown (the plain select stays if JavaScript is off) */
-.field { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; color: var(--ink); position: relative; }
-.pick-native { position: absolute; opacity: 0; pointer-events: none; height: 1px; min-height: 0; width: 1px; padding: 0; }
-.pick-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 12px 16px; border: 1.5px solid #ecdbe1; border-radius: 14px; background: #fff; font: 400 1rem var(--font); color: var(--ink); text-align: left; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
-.pick-btn.empty { color: var(--muted); }
-.pick-btn svg { width: 18px; height: 18px; flex: none; color: var(--pink); transition: transform .2s; }
-.pick-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
-.pick-btn:focus-visible, .pick-btn[aria-expanded="true"] { outline: none; border-color: var(--pink); box-shadow: 0 0 0 4px rgba(227,28,121,.12); }
-.pick-btn.bad { border-color: var(--pink-strong); }
-.pick-list { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 20; margin: 0; padding: 8px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
-.pick-list[hidden] { display: none; }
-.pick-list li { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 8px 14px; border-radius: 10px; font-weight: 500; font-size: .95rem; cursor: pointer; }
-.pick-list li.active { background: var(--blush-2); }
-.pick-list li[aria-selected="true"] { color: var(--pink-strong); font-weight: 600; }
-.pick-list li[aria-selected="true"]::after { content: "✓"; color: var(--pink); }
 .contact-wrap { padding-top: 32px; }
 .contact-wrap .demo-grid { align-items: start; }
 .contact-form { padding: 36px; border-radius: 24px; gap: 20px; }
@@ -876,13 +861,7 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
 
     <form id="contact-form-el" class="contact-form" action="#" method="post" novalidate>
       <p class="form-note"><span class="req">*</span> Required</p>
-      <div class="field">
-        <span id="enq-label">Type of enquiry<span class="req" aria-hidden="true">*</span></span>
-        <select name="enquiry" id="enquiry" aria-labelledby="enq-label" required>
-          <option value="" selected disabled>Type of enquiry*</option>
-          <option>Meeting request</option><option>Services Enquiries</option><option>Others</option>
-        </select>
-      </div>
+      <input type="hidden" name="enquiry" value="AI Retail Assistant demo">
       <div class="row">
         <label><span>First name<span class="req" aria-hidden="true">*</span></span><input name="firstname" autocomplete="given-name" placeholder="First name*" required></label>
         <label><span>Last name<span class="req" aria-hidden="true">*</span></span><input name="lastname" autocomplete="family-name" placeholder="Last name*" required></label>
@@ -1024,56 +1003,6 @@ document.querySelectorAll('[data-lite]').forEach(function (b) {
 </script>
 <script>
 (function () {
-  // Custom enquiry dropdown: drives the hidden <select>, so form checks and submit work as before
-  (function () {
-    var sel = document.getElementById('enquiry');
-    var btn = document.createElement('button'), list = document.createElement('ul'), active = 0, open = false;
-    var opts = Array.prototype.filter.call(sel.options, function (o) { return !o.disabled; });
-    btn.type = 'button'; btn.className = 'pick-btn empty'; btn.id = 'enq-btn';
-    btn.setAttribute('role', 'combobox'); btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-controls', 'enq-list'); btn.setAttribute('aria-labelledby', 'enq-label enq-btn'); btn.setAttribute('aria-required', 'true');
-    btn.innerHTML = '<span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-    btn.firstChild.textContent = sel.options[0].text;
-    list.className = 'pick-list'; list.id = 'enq-list'; list.hidden = true;
-    list.setAttribute('role', 'listbox'); list.setAttribute('aria-labelledby', 'enq-label');
-    var items = opts.map(function (o, i) {
-      var li = document.createElement('li');
-      li.id = 'enq-opt-' + i; li.textContent = o.text; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
-      li.addEventListener('mousemove', function () { mark(i); });
-      li.addEventListener('mousedown', function (e) { e.preventDefault(); });
-      li.addEventListener('click', function () { choose(i); });
-      list.appendChild(li); return li;
-    });
-    function mark(i) {
-      active = i;
-      items.forEach(function (li, n) { li.classList.toggle('active', n === i); });
-      btn.setAttribute('aria-activedescendant', items[i].id);
-    }
-    function show(v) {
-      open = v; list.hidden = !v; btn.setAttribute('aria-expanded', String(v));
-      if (v) mark(Math.max(0, sel.selectedIndex - 1)); else btn.removeAttribute('aria-activedescendant');
-    }
-    function choose(i) {
-      sel.value = opts[i].value;
-      btn.firstChild.textContent = opts[i].text; btn.classList.remove('empty', 'bad');
-      items.forEach(function (li, n) { li.setAttribute('aria-selected', String(n === i)); });
-      show(false);
-    }
-    btn.addEventListener('click', function () { show(!open); });
-    btn.addEventListener('blur', function () { show(false); });
-    btn.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        if (!open) return show(true);
-        mark((active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length);
-      } else if (open && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(active); }
-      else if (open && e.key === 'Escape') { e.preventDefault(); show(false); }
-    });
-    sel.addEventListener('invalid', function (e) { e.preventDefault(); btn.classList.add('bad'); btn.focus(); });
-    sel.classList.add('pick-native'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
-    sel.parentNode.appendChild(btn); sel.parentNode.appendChild(list);
-  })();
-
   // Contact form: opens a pre-filled email to sales until a form endpoint is connected
   var form = document.getElementById('contact-form-el'), status = document.getElementById('status');
   form.addEventListener('submit', function (e) {
@@ -1083,7 +1012,7 @@ document.querySelectorAll('[data-lite]').forEach(function (b) {
     var name = d.get('firstname') + ' ' + d.get('lastname');
     var body = 'Name: ' + name + '\nEmail: ' + d.get('email') + '\nContact number: ' + d.get('contact') +
       '\nType of enquiry: ' + d.get('enquiry') + '\n\nMessage:\n' + (d.get('message') || '(none given)');
-    window.location.href = 'mailto:sales@anewtech.com.sg?subject=' + encodeURIComponent('Retail demo request: ' + d.get('enquiry')) +
+    window.location.href = 'mailto:sales@anewtech.com.sg?subject=' + encodeURIComponent(d.get('enquiry') + ' request') +
       '&body=' + encodeURIComponent(body);
     status.textContent = 'Your email app should open with your request ready to send. If it doesn\'t, email sales@anewtech.com.sg.';
     status.classList.add('show');

@@ -883,9 +883,6 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
           </select>
         </label>
       </div>
-      <label>Common shopper questions <small>Optional. The more specific, the better your demo.</small>
-        <textarea name="questions" placeholder="e.g. Which model suits a small family? What is the difference between these two?"></textarea>
-      </label>
       <button class="btn btn-primary" type="submit">Book a demo session</button>
       <p class="status" id="status" role="status"></p>
       <p class="fine">We'll use your details only to arrange your demo.</p>
@@ -1025,7 +1022,7 @@ document.querySelectorAll('[data-lite]').forEach(function (b) {
     if (!form.checkValidity()) { form.reportValidity(); return; }
     var d = new FormData(form);
     var body = 'Name: ' + d.get('name') + '\nJob title: ' + d.get('title') + '\nEmail: ' + d.get('email') + '\nCompany: ' + d.get('company') +
-      '\nCategory: ' + d.get('category') + '\nReadiness: ' + d.get('readiness') + '\n\nCommon shopper questions:\n' + (d.get('questions') || '(none given)');
+      '\nCategory: ' + d.get('category') + '\nReadiness: ' + d.get('readiness');
     window.location.href = 'mailto:sales@anewtech.com.sg?subject=' + encodeURIComponent('Retail demo request: ' + d.get('company')) +
       '&body=' + encodeURIComponent(body);
     status.textContent = 'Your email app should open with your request ready to send. If it doesn\'t, email sales@anewtech.com.sg.';

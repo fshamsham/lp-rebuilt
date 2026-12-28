@@ -749,6 +749,13 @@ main p, main li { overflow-wrap: anywhere; }
 .jr-body { display: flex; flex-direction: column; padding-bottom: 22px; }
 .jr-body > .jr-who { position: absolute; top: 16px; left: 0; background: #fff; color: var(--purple); border-radius: 99px; padding: 7px 16px; box-shadow: 0 6px 18px rgba(31,12,43,.3); }
 .jr-body p:last-child { margin-bottom: 0; }
+/* benefits stand apart: a band in the step colour under each card's text */
+.jr-body > .jr-gain { order: 9; align-self: stretch; margin: 18px 0 0; padding: 18px 22px; background: var(--c); color: #fff; font-size: 1.2rem; text-align: center; min-height: 92px; display: flex; align-items: center; justify-content: center; gap: .3em; }
+.jr-body > .jr-gain::before { content: "↑ "; }
+.jr-body { padding-bottom: 0; }
+.jr li:nth-child(3) .jr-gain { background: #5b2a6b; }
+.jr li:nth-child(1) .jr-gain { background: var(--purple); }
+.jr li:nth-child(2) .jr-gain { background: var(--pink); }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>

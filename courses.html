@@ -485,6 +485,16 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
 .explore:hover > button.on::after, .explore:focus-within > button.on::after { transform: rotate(180deg); }
 /* Courses page */
 #open, #team, #past-workshops { scroll-margin-top: 72px; }
+.redeem { padding: 44px 0; }
+.rbanner { padding: 56px 32px; border-radius: 24px; text-align: center; color: var(--on-deep); box-shadow: var(--shadow); background: radial-gradient(ellipse 45% 85% at 88% 25%, rgba(132,50,155,.75), transparent 75%), radial-gradient(ellipse 40% 60% at 60% 112%, rgba(227,28,121,.7), transparent 75%), #1f0c2b; }
+.rbanner h2 { color: #fff; margin: 0 0 16px; }
+.rbanner h2 em { font-style: normal; color: #ff8cc0; }
+.rbanner p { max-width: 480px; margin: 0 auto 36px; }
+.tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.tools li { display: flex; align-items: center; justify-content: center; gap: 10px; width: 190px; height: 66px; background: #fff; border-radius: 99px; font-weight: 600; font-size: 1.1rem; color: var(--ink); }
+.tools img { width: 34px; height: 34px; }
+.tools img.wide { width: 112px; height: auto; }
+@media (max-width: 719px) { .rbanner { padding: 36px 18px; } .tools { flex-direction: column; align-items: center; gap: 10px; } .tools li { width: 100%; max-width: 280px; height: 60px; } }
 .steps { list-style: none; counter-reset: s; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); margin: 0 0 28px; padding: 0; }
 .steps li { counter-increment: s; border-top: 3px solid var(--pink); padding-top: 16px; }
 .steps li::before { content: "0" counter(s); display: block; font-size: 1.6rem; font-weight: 700; color: var(--pink); margin-bottom: 6px; }
@@ -806,7 +816,21 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
   </div>
 </section>
 
-<section class="alt" id="past-workshops">
+<section class="alt redeem" id="redeem" aria-labelledby="redeem-title">
+  <div class="wrap">
+    <div class="rbanner">
+      <h2 id="redeem-title">Redeem your <em>1-year</em><br> AI tool subscription</h2>
+      <p>Keep learning after class. Finish an applicable course and redeem a 1-year AI platform subscription.</p>
+      <ul class="tools">
+        <li><img src="assets/tools/claude.svg" alt="" width="34" height="34">Claude</li>
+        <li><img src="assets/tools/chatgpt.svg" alt="" width="34" height="34">ChatGPT</li>
+        <li><img class="wide" src="assets/aitom.svg" alt="Aitom" width="112" height="30"></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="past-workshops">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Past workshops</p><h2>Teams we’ve trained.</h2>
       <p>Lecturers, business teams and industry groups have built with Claude, Gemini and Aitom in our hands-on workshops. Click any photo for a closer look.</p></div>
@@ -874,7 +898,7 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
   </div>
 </section>
 
-<section id="team">
+<section class="alt" id="team">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">For organisations</p><h2>Training built for your team.</h2></div>
     <ol class="steps">

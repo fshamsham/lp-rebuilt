@@ -176,10 +176,6 @@ section { padding: 68px 0; }
 .spot .lede { margin-bottom: 26px; }
 
 /* Video */
-.video-sec { background: var(--deep); color: var(--on-deep); }
-.video-sec h2 { color: #fff; }
-.video-sec .eyebrow { color: #ff8cc2; }
-.video-sec .lede { color: var(--on-deep-soft); }
 .lite { position: relative; display: block; width: 100%; border: 0; padding: 0; cursor: pointer; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
 .lite img { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
 .lite .big { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; background: var(--pink); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
@@ -780,6 +776,13 @@ main p, main li { overflow-wrap: anywhere; }
 .jr li:not(:last-child) .jr-result::after { content: "→"; position: absolute; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 2px solid var(--pink); color: var(--pink); font-weight: 700; line-height: 1; }
 @media (min-width: 900px) { .jr { gap: 24px; } .jr li:not(:last-child) .jr-result::after { top: 50%; right: -31px; transform: translateY(-50%); } }
 @media (max-width: 899px) { .jr { gap: 44px; } .jr li:not(:last-child) .jr-result::after { content: "↓"; left: 50%; bottom: -41px; transform: translateX(-50%); } }
+/* customer story on dark purple */
+#story { background: var(--deep); color: var(--on-deep); }
+#story h2 { color: #fff; }
+#story .eyebrow { color: #ff8cc2; }
+#story p:not(.eyebrow) { color: var(--on-deep-soft); }
+#story .btn { background: transparent; border-color: #fff; color: #fff; }
+#story .btn:hover { background: #fff; color: var(--deep); }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>
@@ -964,7 +967,7 @@ main p, main li { overflow-wrap: anywhere; }
   </div>
 </section>
 
-<section class="video-sec">
+<section class="alt video-sec">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">See it in action</p>

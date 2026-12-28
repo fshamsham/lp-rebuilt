@@ -637,6 +637,11 @@ body footer { border-top: 3px solid var(--pink, #e31c79); }
 @media (prefers-reduced-motion: reduce) { .cap { transition: none; } .cap:hover { transform: none; } }
 .demo { scroll-margin-top: 72px; }
 .demo .fit div, .demo form, .demo form .alt-contact { color: var(--text); }
+/* light demo card on this page */
+#demo > .wrap { background: var(--blush); color: var(--text); border: 1px solid var(--line); }
+#demo .eyebrow { color: var(--pink); }
+#demo h2 { color: var(--ink); }
+#demo .lede { color: var(--text); }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>

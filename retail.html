@@ -624,6 +624,11 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
 @media (min-width: 900px) { .rhero { background-position: 240px center; background-repeat: no-repeat; } .rhero::before { background: linear-gradient(90deg, #241016 22%, rgba(36,16,22,.6) 42%, rgba(36,16,22,0) 62%); } }
 @media (min-width: 860px) { .split { grid-template-columns: 1fr 1fr; gap: 56px; } .split.flip > img { order: 2; } }
 
+.tiles { display: grid; gap: 22px; grid-template-columns: repeat(2, 1fr); }
+.tile img { width: 100%; height: auto; aspect-ratio: 800 / 475; object-fit: contain; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); margin-bottom: 14px; }
+.tile h3 { font-size: 1.02rem; margin-bottom: 6px; color: var(--purple); }
+.tile p { font-size: .92rem; }
+@media (min-width: 900px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>
@@ -766,19 +771,31 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
   </div>
 </section>
 
+<section class="video-sec">
+  <div class="wrap">
+    <div class="section-head center" style="text-align:center">
+      <p class="eyebrow">See it in action</p>
+      <h2>Watch Aitom work in a real retail setting.</h2>
+      <p class="lede" style="margin-inline:auto">How Aitom's retail AI agents improve the customer experience while easing the pressure on retail staff. About 2 minutes.</p>
+    </div>
+    <button class="lite" type="button" data-lite="a15_8MM5CaQ" aria-label="Play the Aitom retail demo video">
+      <img src="https://i.ytimg.com/vi/a15_8MM5CaQ/maxresdefault.jpg" alt="" loading="lazy">
+      <span class="big"></span>
+    </button>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
-    <div class="split">
-      <img src="assets/retail_img_02.webp" alt="The assistant greets shoppers in English, Malay and Chinese" width="800" height="475" loading="lazy">
-      <div><h2>Speaks your customers’ language.</h2><p>Shoppers can talk or type in English, Chinese, Japanese and more.</p></div>
+    <div class="section-head">
+      <p class="eyebrow">Made to fit your store</p>
+      <h2>Your brand, your languages, your devices.</h2>
     </div>
-    <div class="split flip">
-      <img src="assets/retail_img_01.webp" alt="A selection of assistant faces" width="800" height="475" loading="lazy">
-      <div><h2>Choose the face of your store.</h2><p>Pick an agent face for each role and location.</p></div>
-    </div>
-    <div class="split">
-      <img src="assets/retail_img_03.webp" alt="The assistant on a tablet, a laptop and a kiosk" width="800" height="475" loading="lazy">
-      <div><h2>Where your shoppers are.</h2><p>Run it on signage, kiosks, tablets and mobile devices.</p></div>
+    <div class="tiles">
+      <div class="tile"><img src="assets/retail_img_01.webp" alt="" width="800" height="475" loading="lazy"><h3>Pick your preferred AI agent</h3><p>Change the agent to fit your brand image or the product you sell.</p></div>
+      <div class="tile"><img src="assets/retail_img_02.webp" alt="" width="800" height="475" loading="lazy"><h3>Multi-language support</h3><p>Converses in English, Chinese, Japanese and more.</p></div>
+      <div class="tile"><img src="assets/retail_img_03.webp" alt="" width="800" height="475" loading="lazy"><h3>Multi-device ready</h3><p>Signage, tablets and mobile, in landscape and portrait.</p></div>
+      <div class="tile"><img src="assets/retail_img_04.webp" alt="" width="800" height="475" loading="lazy"><h3>Flexible user permissions</h3><p>Role-based access gives the right tools to the right people, for security and control.</p></div>
     </div>
   </div>
 </section>
@@ -924,6 +941,17 @@ dialog::backdrop { background: rgba(20,6,28,.8); }
 
   document.getElementById('yr').textContent = new Date().getFullYear();
 })();
+</script>
+<script>
+/* load the video only when clicked */
+document.querySelectorAll('[data-lite]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-lite') + '?autoplay=1&rel=0';
+    f.title = 'Aitom retail demo video'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+    b.replaceChildren(f);
+  }, { once: true });
+});
 </script>
 </body>
 </html>

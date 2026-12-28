@@ -724,6 +724,14 @@ main p, main li { overflow-wrap: anywhere; }
 #grant h2 { color: #fff; }
 #grant h2 em { font-style: normal; }
 .grant-steps li { color: var(--text); border-color: transparent; }
+/* shorter three-step section: icon beside the text */
+#platform { padding: 44px 0; }
+#platform .section-head { margin-bottom: 24px; }
+#platform .flow-step { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-content: start; padding: 18px; }
+#platform .flow-ico { grid-row: span 3; width: 44px; height: 44px; margin: 0; }
+#platform .flow-ico svg { width: 22px; height: 22px; }
+#platform .flow-who { margin: 0 0 4px; font-size: .92rem; }
+#platform .flow-step p:not(.flow-who) { font-size: .92rem; line-height: 1.55; }
 </style>
 <script>if(/^https?:$/.test(location.protocol))history.replaceState(history.state,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 <script>if(/^https?:$/.test(location.protocol))document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^([a-z]+:|\/\/|#)/i.test(h))return;var n=h.replace(/(index)?\.html(?=$|[?#])/,'');if(n!==h)a.setAttribute('href',/^($|[?#])/.test(n)?'./'+n:n);});});</script>
